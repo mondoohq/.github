@@ -15,7 +15,7 @@ jobs:
         with:
           app_id: ${{ secrets.APP_ID }}
           private_key: ${{ secrets.APP_PRIVATE_KEY }}
-      - uses: mondoohq/actions/github-org@c38cfdf99da709760f58ff35aa5608688657f2f7 # v13.3.0
+      - uses: mondoohq/actions/github-org@09a474d3d0da5e11449067957244f156a36bed62 # v14.0.0
         env:
           MONDOO_CONFIG_BASE64: ${{ secrets.MONDOO_SERVICE_ACCOUNT }}
           GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}
