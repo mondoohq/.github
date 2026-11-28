@@ -25,13 +25,36 @@ interface, naming, formatting. Those belong in the PR description.
 
 1. Create `docs/adr/` in your repository.
 2. Copy [`adr-template.md`](adr-template.md) from this repo into it as
-   `NNNN-short-title.md`, where `NNNN` is the next free number, zero padded
-   (`0001`, `0002`, ...). Numbers are never reused, even for rejected ADRs.
+   `ADR-YYYYMMDDHHMM-short-title.md`. The id is the UTC minute you create the
+   file (see [Ids](#ids)).
 3. Copy [`0001-record-architecture-decisions.md`](0001-record-architecture-decisions.md)
    as your project's first ADR if you are starting a new log.
 4. Fill in the template, open a pull request with status `Proposed`, and let
    the discussion happen in review.
-5. When the PR merges, set the status to `Accepted` and update the date.
+5. When the PR merges, set the status to `Accepted` and update the date. The
+   id stays as it is.
+
+## Ids
+
+A new ADR is identified by the UTC minute its file was created, not by a
+sequence number. Take the id once, when you create the file:
+
+```bash
+date -u +%Y%m%d%H%M   # 202611291542 -> docs/adr/ADR-202611291542-short-title.md
+```
+
+- The heading is `# ADR-YYYYMMDDHHMM. Title`. Cite the ADR as
+  `ADR-YYYYMMDDHHMM` in other ADRs, code comments and pull requests.
+- The id never changes, so a pull request that implements the ADR can cite it
+  from its first commit, and merge order does not matter.
+- ADRs that already have a sequence number (`0001`, `046`, ...) keep it. Do
+  not rename them: other ADRs and code cite those numbers. Do not add new
+  sequence-numbered ADRs.
+- Do not run a sequence check on `docs/adr/`. There is no sequence to check.
+
+Why: "the next free number" is computed the same by every open pull request,
+so all but the first to merge had to renumber and rewrite every reference.
+See [ADR-202611282350](ADR-202611282350-adr-ids-by-creation-time.md).
 
 ## Security and performance are not optional
 
@@ -59,7 +82,8 @@ ADRs are an append-only log, not a wiki. Do not rewrite an accepted ADR when
 the world changes. Instead:
 
 - Write a new ADR that supersedes it.
-- Set the old ADR's status to `Superseded by [ADR-NNNN](NNNN-new-title.md)`.
+- Set the old ADR's status to
+  `Superseded by [ADR-YYYYMMDDHHMM](ADR-YYYYMMDDHHMM-new-title.md)`.
 - Link back to the old ADR from the new one.
 
 Editing an accepted ADR is fine only for typos, broken links, and status
@@ -73,7 +97,7 @@ updates.
 | `Accepted` | Decided. This is what we do today. |
 | `Rejected` | Considered and turned down. Kept so we do not revisit it blindly. |
 | `Deprecated` | No longer relevant, and nothing replaced it. |
-| `Superseded by [ADR-NNNN](...)` | Replaced by a later decision. |
+| `Superseded by [ADR-YYYYMMDDHHMM](...)` | Replaced by a later decision. |
 
 ## Further reading
 
