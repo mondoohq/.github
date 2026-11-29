@@ -1,11 +1,12 @@
 <!--
-Copy this file to docs/adr/NNNN-short-title.md in your project, replace NNNN
-with the next number in the sequence, and delete the comments as you fill it in.
+Copy this file to docs/adr/ADR-YYYYMMDDHHMM-short-title.md in your project,
+where YYYYMMDDHHMM is the UTC minute you create it (date -u +%Y%m%d%H%M), and
+delete the comments as you fill it in. The id never changes.
 -->
 
-# NNNN. Short title of the decision
+# ADR-YYYYMMDDHHMM. Short title of the decision
 
-- **Status:** Proposed <!-- Proposed | Accepted | Rejected | Deprecated | Superseded by [ADR-0002](0002-example.md) -->
+- **Status:** Proposed <!-- Proposed | Accepted | Rejected | Deprecated | Superseded by [ADR-YYYYMMDDHHMM](ADR-YYYYMMDDHHMM-example.md) -->
 - **Date:** YYYY-MM-DD <!-- date the status last changed -->
 - **Deciders:** @github-handle, @github-handle
 - **Consulted / Informed:** teams or people who gave input or need to know
