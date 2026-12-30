@@ -2,12 +2,12 @@
 status: proposed
 implementation: done
 created: 2026-12-30
-summary: A new ADR starts with a YAML header and a "Rules in force" section, and an ADR that no longer holds moves to archived/.
+summary: A new ADR starts with a YAML header and a "Rules in force" section, is edited in place, and moves to archived/ when it no longer holds.
 paths:
   - docs/adr
 ---
 
-# ADR-202612301222. A YAML header, rules in force first, and an archive
+# ADR-202612301222. A YAML header, rules in force first, edits in place, and an archive
 
 - **Deciders:** to be named in review
 - **Consulted / Informed:** All Mondoo project maintainers
@@ -17,9 +17,11 @@ paths:
 1. A new ADR starts with the YAML header of the [template](adr-template.md). The
    header is the only place that states the status.
 2. The first section is `## Rules in force`: what to do and what not to do.
-3. An ADR of which nothing holds any more moves to `docs/adr/archived/` when its
+3. An ADR says what holds now. When a detail changes, change the text; do not
+   append an amendment. When the decision changes, write a new ADR.
+4. An ADR of which nothing holds any more moves to `docs/adr/archived/` when its
    replacement is accepted. Its file name and its id stay.
-4. An ADR that exists keeps its format.
+5. An older ADR keeps its format until a pull request of its own converts it.
 
 ## Context
 
@@ -34,6 +36,10 @@ can say "Proposed" long after the code shipped. A superseded ADR sits next to th
 ones that hold, and a text search shows its content without its status. The rule
 itself is somewhere below the context.
 
+The log was append-only until now: an accepted ADR was not edited. In practice
+details change while the decision stands, and they arrived as dated amendments.
+The reader then has to work out which of several statements holds.
+
 ## Decision
 
 We will change the template and the [guide](README.md):
@@ -43,9 +49,11 @@ We will change the template and the [guide](README.md):
   findable. `Deciders` and `Consulted / Informed` stay below the title.
 - **`## Rules in force`** is the first section.
 - **`docs/adr/archived/`** holds the ADRs of which nothing holds any more.
-
-ADRs stay an append-only log. This decision does not change when an accepted ADR
-can be edited.
+- **Edits in place.** An ADR whose decision stands is edited, and Git has the
+  history. This replaces the append-only rule of
+  [ADR 0001](0001-record-architecture-decisions.md).
+- **Four statuses.** `deprecated` goes away: a decision that ends without a
+  successor is `superseded` with an `archived_reason`.
 
 ## Security implications
 
@@ -64,17 +72,18 @@ None - ADRs are Markdown files and are not on any runtime path.
 - A script or an agent can list the ADRs for a directory and see which ones hold.
 - A reader who stops after the first section knows the rules.
 - The path of an archived ADR says that it does not hold.
+- An ADR has one statement for each rule.
 
 ### Negative
 
 - A project's log mixes two header formats.
+- The history of an ADR is in Git and no longer on the page.
 - Moving a file to the archive breaks links to it from outside the repository.
 - `summary` and `Rules in force` repeat the decision, and have to agree with it.
 
 ### Follow-up
 
-- Projects adopt the template with their next ADR. There is no conversion of
-  existing ADRs.
+- Projects adopt the template with their next ADR.
 
 ## Alternatives considered
 
@@ -92,6 +101,11 @@ matching line, not the status at the top of the file.
 
 Code comments still cite them, and their reasons explain why something is no
 longer done the old way.
+
+### Option D - Keep the append-only log
+
+The page shows how a decision developed. But a reader who wants to follow it has
+to read all of it, and the last amendment is the easiest one to miss.
 
 ## References
 

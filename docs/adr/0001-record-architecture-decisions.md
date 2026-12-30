@@ -21,8 +21,9 @@ reviewed the same way code is.
 We will keep Architecture Decision Records in `docs/adr/` in each project,
 using the org-wide template in the [mondoohq/.github](https://github.com/mondoohq/.github)
 repository. Each significant architectural decision gets one numbered Markdown
-file, proposed and discussed in a pull request, and the log is append-only:
-superseded decisions are replaced by new ADRs rather than rewritten.
+file, proposed and discussed in a pull request. A decision that changes gets a new
+ADR. An ADR whose decision stands is edited in place, and Git has its history
+(see the [guide](README.md#changing-an-adr)).
 
 ## Security implications
 

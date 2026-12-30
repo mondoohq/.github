@@ -4,14 +4,15 @@ where YYYYMMDDHHMM is the UTC minute you create it (date -u +%Y%m%d%H%M), and
 delete the comments as you fill it in. The id never changes. The header must be
 the first thing in the file, so delete this comment too.
 
-status:          proposed | accepted | rejected | deprecated | superseded
+status:          proposed | accepted | rejected | superseded
 implementation:  none | partial | done
 created:         date of the id
-updated:         date the status last changed; leave it out until it does
-summary:         the decision in one sentence
+updated:         date the content last changed; leave it out until it does
+summary:         the decision in one sentence, at most 300 characters
 paths:           directories or files the decision governs; [] when none
 supersedes:      [ADR-YYYYMMDDHHMM], only when this ADR replaces another
 superseded_by:   [ADR-YYYYMMDDHHMM], only when another ADR replaces this one
+archived_reason: one sentence, only when it ends without a successor
 -->
 
 ---
