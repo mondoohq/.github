@@ -1,0 +1,33 @@
+name: ADR Check
+run-name: ADR Check
+
+# Tests scripts/adr.py and checks the ADRs in docs/adr/ with it: status and
+# archive location, unique ids, links, and the header of new ADRs.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'docs/adr/**'
+      - 'scripts/adr.py'
+      - 'scripts/adr_test.py'
+      - '.github/workflows/adr.yaml'
+
+permissions:
+  contents: read
+
+jobs:
+  adr:
+    name: "check the ADRs"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: test adr.py
+        run: python3 scripts/adr_test.py
+
+      - name: check ADRs
+        run: python3 scripts/adr.py check
