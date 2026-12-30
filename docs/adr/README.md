@@ -29,9 +29,9 @@ interface, naming, formatting. Those belong in the PR description.
    file (see [Ids](#ids)).
 3. Copy [`0001-record-architecture-decisions.md`](0001-record-architecture-decisions.md)
    as your project's first ADR if you are starting a new log.
-4. Fill in the template, open a pull request with status `Proposed`, and let
+4. Fill in the template, open a pull request with status `proposed`, and let
    the discussion happen in review.
-5. When the PR merges, set the status to `Accepted` and update the date. The
+5. When the PR merges, set the status to `accepted` and `updated` to the date. The
    id stays as it is.
 
 ## Ids
@@ -55,6 +55,22 @@ date -u +%Y%m%d%H%M   # 202611291542 -> docs/adr/ADR-202611291542-short-title.md
 Why: "the next free number" is computed the same by every open pull request,
 so all but the first to merge had to renumber and rewrite every reference.
 See [ADR-202611282350](ADR-202611282350-adr-ids-by-creation-time.md).
+
+## Header
+
+A new ADR starts with a YAML header. It is the only place that states the status,
+so that people, scripts and coding agents read the same one. The
+[template](adr-template.md) lists the fields.
+
+- `status` is where the decision stands. `implementation` is where the code
+  stands: `none`, `partial` or `done`. They change at different times, so update
+  `implementation` in the pull request that ships the code.
+- `summary` and `paths` let a reader find the ADRs for some code without opening
+  all of them.
+
+ADRs with a `- **Status:**` list keep it. There is no need to convert them.
+
+The first section is `## Rules in force`. See [ADR-202612301222](ADR-202612301222-yaml-header-and-rules-in-force.md).
 
 ## Security and performance are not optional
 
@@ -82,9 +98,12 @@ ADRs are an append-only log, not a wiki. Do not rewrite an accepted ADR when
 the world changes. Instead:
 
 - Write a new ADR that supersedes it.
-- Set the old ADR's status to
+- When the new one is accepted, set the old ADR's status to `superseded` and its
+  `superseded_by` to the new id. In an ADR with a `- **Status:**` list, write
   `Superseded by [ADR-YYYYMMDDHHMM](ADR-YYYYMMDDHHMM-new-title.md)`.
-- Link back to the old ADR from the new one.
+- Move the old ADR to `docs/adr/archived/` if nothing in it holds any more, and
+  fix the links to and from it. Its file name and its id stay.
+- Name the old ADR in `supersedes` of the new one.
 
 Editing an accepted ADR is fine only for typos, broken links, and status
 updates.
@@ -93,11 +112,11 @@ updates.
 
 | Status | Meaning |
 | --- | --- |
-| `Proposed` | Under discussion in an open pull request. |
-| `Accepted` | Decided. This is what we do today. |
-| `Rejected` | Considered and turned down. Kept so we do not revisit it blindly. |
-| `Deprecated` | No longer relevant, and nothing replaced it. |
-| `Superseded by [ADR-YYYYMMDDHHMM](...)` | Replaced by a later decision. |
+| `proposed` | Under discussion in an open pull request. |
+| `accepted` | Decided. This is what we do today. |
+| `rejected` | Considered and turned down. Kept so we do not revisit it blindly. |
+| `deprecated` | No longer relevant, and nothing replaced it. |
+| `superseded` | Replaced by the decision in `superseded_by`. |
 
 ## Further reading
 

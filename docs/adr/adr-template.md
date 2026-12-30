@@ -1,15 +1,38 @@
 <!--
 Copy this file to docs/adr/ADR-YYYYMMDDHHMM-short-title.md in your project,
 where YYYYMMDDHHMM is the UTC minute you create it (date -u +%Y%m%d%H%M), and
-delete the comments as you fill it in. The id never changes.
+delete the comments as you fill it in. The id never changes. The header must be
+the first thing in the file, so delete this comment too.
+
+status:          proposed | accepted | rejected | deprecated | superseded
+implementation:  none | partial | done
+created:         date of the id
+updated:         date the status last changed; leave it out until it does
+summary:         the decision in one sentence
+paths:           directories or files the decision governs; [] when none
+supersedes:      [ADR-YYYYMMDDHHMM], only when this ADR replaces another
+superseded_by:   [ADR-YYYYMMDDHHMM], only when another ADR replaces this one
 -->
+
+---
+status: proposed
+implementation: none
+created: YYYY-MM-DD
+summary: One sentence with the rule this decision sets.
+paths:
+  - path/in/this/repository
+---
 
 # ADR-YYYYMMDDHHMM. Short title of the decision
 
-- **Status:** Proposed <!-- Proposed | Accepted | Rejected | Deprecated | Superseded by [ADR-YYYYMMDDHHMM](ADR-YYYYMMDDHHMM-example.md) -->
-- **Date:** YYYY-MM-DD <!-- date the status last changed -->
 - **Deciders:** @github-handle, @github-handle
 - **Consulted / Informed:** teams or people who gave input or need to know
+
+## Rules in force
+
+What a reader has to do, or must not do, because of this decision. A few short
+rules that stand on their own, for somebody who reads nothing else. The sections
+below give the reasons.
 
 ## Context
 
