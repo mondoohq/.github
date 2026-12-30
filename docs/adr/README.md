@@ -131,6 +131,24 @@ already says that they do not hold.
 - `proposed` is context.
 - `docs/adr/archived/` is history, never a rule.
 
+## Find and check ADRs
+
+`scripts/adr.py` needs only Python 3.9 or later:
+
+```bash
+python3 scripts/adr.py find src/api     # the ADRs that govern or are cited by a path
+python3 scripts/adr.py check            # header, sections, ids, archive and links
+```
+
+To use it in a project:
+
+1. Copy `scripts/adr.py`, `scripts/adr_test.py` and `.github/workflows/adr.yaml`.
+2. Put the current minute into `docs/adr/format-since`
+   (`date -u +%Y%m%d%H%M > docs/adr/format-since`). ADRs with an earlier id keep
+   their format.
+
+Do not change the copy. Change the script here, and copy it again.
+
 ## Statuses
 
 | Status | Meaning |
